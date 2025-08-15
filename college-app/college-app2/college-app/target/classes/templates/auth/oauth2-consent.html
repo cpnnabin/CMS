@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Consent</title>
+</head>
+<body>
+<h2>Authorize Application</h2>
+<p>Application <span th:text="${clientId}"></span> requests the following permissions:</p>
+<form th:action="@{/oauth2/consent}" method="post">
+  <div th:each="scope : ${scopes}">
+    <label>
+      <input type="checkbox" th:name="scope" th:value="${scope}" checked>
+      <span th:text="${scope}"></span>
+    </label>
+  </div>
+  <input type="hidden" name="client_id" th:value="${clientId}">
+  <input type="hidden" name="state" th:value="${state}">
+  <input type="hidden" name="redirect_uri" th:value="${redirectUri}">
+  <button type="submit" name="approve" value="true">Approve</button>
+  <button type="submit" name="deny" value="true">Deny</button>
+</form>
+</body>
+</html>
